@@ -453,6 +453,26 @@ const PRODUCTS = [
     material: ['Crocodile-Textured PU Leather Exterior', 'Velvet Lining', '3-Digit Combination Lock', 'Metal Latch'],
     dimensions: { length: '21 cm', width: '18 cm', height: '7.3 cm' },
     stock: 20, isNew: true, isFeatured: true, rating: 0, reviewCount: 0
+  },
+  {
+    id: 20, _id: '20',
+    name: "RAVARI Premium Genuine Leather Women's Crossbody Bag | Brown Suede Finish Sling Handbag with Front Pocket, Adjustable Fabric Shoulder Strap & Gold-Tone Hardware for Daily Use",
+    slug: 'ravari-genuine-leather-womens-crossbody-bag-brown-suede',
+    price: 4599, salePrice: 2299, category: 'Handbags',
+    thumbnail: '/static/images/Main1.png',
+    images: [
+      img('/static/images/Main1.png', 'RAVARI Brown Suede Leather Crossbody Bag - View 1'),
+      img('/static/images/Main2.png', 'RAVARI Brown Suede Leather Crossbody Bag - View 2'),
+      img('/static/images/Main3.png', 'RAVARI Brown Suede Leather Crossbody Bag - View 3'),
+      img('/static/images/Main4.png', 'RAVARI Brown Suede Leather Crossbody Bag - View 4'),
+      img('/static/images/Main5.png', 'RAVARI Brown Suede Leather Crossbody Bag - View 5'),
+      img('/static/images/Main6.png', 'RAVARI Brown Suede Leather Crossbody Bag - View 6'),
+    ],
+    description: "Genuine leather crossbody sling bag in a rich brown suede finish, with an elegant front flap, extra front pocket, adjustable fabric shoulder strap and gold-tone hardware. Zip closure, 3 pockets — perfect for daily use.",
+    longDescription: "Crafted from quality genuine leather with an attractive suede-textured finish, the RAVARI Women's Crossbody Bag offers a sophisticated look, distinctive texture and a premium feel for everyday styling. A stylish front flap with an additional front utility pocket keeps frequently used essentials within easy reach, while the zip closure and three pockets keep everything secure and organised. The durable dark brown adjustable fabric strap lets you carry it crossbody or on the shoulder for a comfortable fit. Gold-tone metal attachments, side strap connectors and buckle detailing complement the rich brown leather beautifully. A versatile companion for shopping, office visits, casual outings and travel — its timeless brown colour pairs easily with any outfit. Made in India.",
+    material: ['Genuine Leather (Suede Finish)', 'Adjustable Fabric Shoulder Strap', 'Gold-Tone Metal Hardware', 'Zipper Closure'],
+    dimensions: { length: '22.9 cm', width: '7.6 cm', height: '21.6 cm' },
+    stock: 20, isNew: true, isFeatured: true, rating: 0, reviewCount: 0
   }
 ];
 // In-memory reviews (per productId). Persisted across requests, reset on restart.
