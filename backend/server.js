@@ -474,6 +474,40 @@ const PRODUCTS = [
     dimensions: { length: '22.9 cm', width: '7.6 cm', height: '21.6 cm' },
     stock: 20, isNew: true, isFeatured: true, rating: 0, reviewCount: 0
   }
+    {
+    id: 21,
+    _id: '21',
+    name: 'RAVARI Voyager 35L Crocodile Embossed Leather Duffle Bag – Dark Brown',
+    slug: 'ravari-voyager-35l-crocodile-embossed-leather-duffle-bag-dark-brown',
+    price: 11999,
+    salePrice: 4999,
+    category: 'Travel Bags',
+    thumbnail: '/static/images/D1.png',
+    images: [
+      img('/static/images/D1.png', 'RAVARI Voyager 35L crocodile embossed duffle bag – front view'),
+      img('/static/images/D2.png', 'Voyager duffle bag – side view'),
+      img('/static/images/D3.png', 'Voyager duffle bag – dual top handles'),
+      img('/static/images/D4.png', 'Voyager duffle bag – adjustable shoulder strap'),
+      img('/static/images/D5.png', 'Voyager duffle bag – front zip pocket'),
+      img('/static/images/D6.png', 'Voyager duffle bag – spacious main compartment'),
+      img('/static/images/D7.png', 'Voyager duffle bag – gold-tone hardware detail'),
+    ],
+    description: 'Spacious 35L crocodile-embossed leather duffle in dark brown with gold-tone hardware, dual handles and a detachable shoulder strap. Built for weekend getaways and business travel.',
+    longDescription:
+      'Spacious 35L Storage: A generous 35-litre capacity gives you room for clothes, accessories, toiletries and everyday travel essentials. It is ideal for weekend getaways and overnight trips.\n\n' +
+      'Premium Crocodile-Embossed Finish: A rich dark brown crocodile-textured exterior, elegant gold-tone hardware and fine stitching give it a sophisticated, premium travel look.\n\n' +
+      'Multiple Carrying Options: Carry it by the sturdy dual top handles or by the detachable, adjustable shoulder strap.\n\n' +
+      'Convenient Zippered Storage: A spacious main compartment with a smooth zipper closure, plus a front zip pocket for quick access to smaller essentials.\n\n' +
+      'Elegant and Functional Design: Strap detailing, secure metal fittings and a structured duffle silhouette make it suitable for business travel, holidays, weekend trips and everyday journeys.\n\n' +
+      'Travel-Friendly Dimensions: 20 × 11 × 10.6 inches (L × H × W). A stylish travel companion for men and women.',
+    material: 'Crocodile-embossed leather with gold-tone metal hardware',
+    dimensions: '20 × 11 × 10.6 in (L × H × W) / approx. 51 × 28 × 27 cm',
+    stock: 25,
+    isNew: true,
+    isFeatured: true,
+    rating: 0,
+    reviewCount: 0,
+  },
 ];
 // In-memory reviews (per productId). Persisted across requests, reset on restart.
 const REVIEWS = {};
