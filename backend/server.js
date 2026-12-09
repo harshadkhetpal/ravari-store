@@ -1362,7 +1362,7 @@ function productHtml(html, p) {
     name: String(p.name || '').split('|')[0].trim(),
     description: cutWords(p.longDescription || p.description || shortName, 5000),
     image: images,
-    sku: String(p.id),
+    sku: p.slug,
     brand: { '@type': 'Brand', name: 'RAVARI' },
     category: p.category || undefined,
     material: p.material || undefined,
