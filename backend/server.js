@@ -1318,12 +1318,22 @@ fastify.get('/sitemap.xml', async (request, reply) => {
   reply.type('application/xml; charset=utf-8').header('Cache-Control', 'public, max-age=3600').send(xml);
 });
 
+// Cut text at a whole word (no "wit." / "Mirror &" endings)
+function cutWords(text, max) {
+  let s = String(text || '').replace(/\s+/g, ' ').trim();
+  if (s.length <= max) return s;
+  s = s.slice(0, max + 1).replace(/\s+\S*$/, '');
+  return s.replace(/[\s,;:&\-–—|/(]+$/, '');
+}
+
 function productHtml(html, p) {
-  let shortName = String(p.name || '').split('|')[0].trim();
-  if (shortName.length > 65) shortName = shortName.slice(0, 65).replace(/[\s,]+\S*$/, '');
+  const shortName = cutWords(String(p.name || '').split('|')[0], 50);
   const title = escAttr(shortName + ' | RAVARI');
-  const price = p.salePrice || p.price;
-  const desc = escAttr(('₹' + Number(price).toLocaleString('en-IN') + ' — ' + (p.description || shortName)).slice(0, 200));
+  const price = Number(p.salePrice || p.price);
+  const priceText = '₹' + price.toLocaleString('en-IN') + ' — ';
+  let descText = cutWords(priceText + (p.description || shortName), 155);
+  if (!/[.!?]$/.test(descText)) descText += '…';
+  const desc = escAttr(descText);
   const url = escAttr(SITE_URL + '/products/' + encodeURIComponent(p.slug));
   const img = escAttr(SITE_URL + encodeURI(p.thumbnail || '/static/images/og-image.jpg'));
   const setTag = (re, tag) => { html = html.replace(re, () => tag); };
@@ -1341,6 +1351,39 @@ function productHtml(html, p) {
   setTag(/<meta name="twitter:description"[^>]*>/, '<meta name="twitter:description" content="' + desc + '"/>');
   setTag(/<meta name="twitter:image"[^>]*>/, '<meta name="twitter:image" content="' + img + '"/>');
   setTag(/<link rel="canonical"[^>]*>/, '<link rel="canonical" href="' + url + '"/>');
+
+  // Product structured data (JSON-LD) for Google Search + Merchant Center free listings
+  const abs = (u) => SITE_URL + encodeURI(u);
+  const images = (p.images || []).map(i => (i && i.url) || i).filter(Boolean).map(abs);
+  if (!images.length && p.thumbnail) images.push(abs(p.thumbnail));
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: String(p.name || '').split('|')[0].trim(),
+    description: cutWords(p.longDescription || p.description || shortName, 5000),
+    image: images,
+    sku: String(p.id),
+    brand: { '@type': 'Brand', name: 'RAVARI' },
+    category: p.category || undefined,
+    material: p.material || undefined,
+    offers: {
+      '@type': 'Offer',
+      url: SITE_URL + '/products/' + encodeURIComponent(p.slug),
+      priceCurrency: 'INR',
+      price: price.toFixed(2),
+      availability: Number(p.stock) > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+      itemCondition: 'https://schema.org/NewCondition',
+      seller: { '@type': 'Organization', name: 'RAVARI' },
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'IN',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+        merchantReturnDays: 7,
+      },
+    },
+  };
+  const ldJson = JSON.stringify(ld).replace(/</g, '\\u003c');
+  html = html.replace('</head>', () => '<script type="application/ld+json">' + ldJson + '</script></head>');
   return html;
 }
 
